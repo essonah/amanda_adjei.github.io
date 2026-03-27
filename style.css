@@ -1,0 +1,607 @@
+/* ── RESET & BASE ── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  html { scroll-behavior: smooth; }
+  
+  /* ── DESIGN TOKENS ── */
+  :root {
+    --cream:        #f5f0e8;
+    --ink:          #1a1410;
+    --amber:        #c8862a;
+    --amber-light:  #e8a94a;
+    --rust:         #9b3f20;
+    --muted:        #7a6f62;
+    --border:       rgba(26, 20, 16, 0.12);
+    --card:         rgba(255, 255, 255, 0.6);
+  }
+  
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  /* ── NAV ── */
+nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    backdrop-filter: blur(12px);
+    background: rgba(245, 240, 232, 0.85);
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  
+  .nav-links a:hover {
+    color: var(--amber);
+  }
+  /* ── HERO ── */
+#hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px; /* clears the fixed nav */
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 3rem 5rem 5rem;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.5rem;
+  }
+  
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 1.0;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  
+  .hero-name em {
+    font-style: italic;
+    color: var(--amber);
+  }
+  
+  .hero-tagline {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 400px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+  
+  /* Buttons */
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.2s;
+  }
+  
+  .btn-primary:hover {
+    background: var(--amber);
+    transform: translateY(-2px);
+  }
+  
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  
+  .btn-outline:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+    transform: translateY(-2px);
+  }
+  
+  /* Right side — code card */
+  .hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  
+  .hero-code-card {
+    background: var(--ink);
+    color: #f5f0e8;
+    padding: 2.5rem;
+    max-width: 420px;
+    width: 90%;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    line-height: 1.9;
+    border-radius: 2px;
+    box-shadow: 24px 24px 0 var(--amber);
+  }
+  
+  /* Syntax highlight colors */
+  .code-comment { color: #7a7060; }
+  .code-key     { color: var(--amber-light); }
+  .code-val     { color: #9bcf8a; }
+  .code-str     { color: #f0a070; }
+  .code-bracket { color: #d0c8b8; }
+  
+  /* Big decorative background letter */
+  .hero-bg-letter {
+    position: absolute;
+    bottom: -2rem;
+    left: -1rem;
+    font-family: 'DM Serif Display', serif;
+    font-size: 22rem;
+    color: var(--ink);
+    opacity: 0.03;
+    pointer-events: none;
+    line-height: 1;
+    z-index: 1;
+  }
+  /* ── SHARED SECTION STYLES ── */
+section {
+    padding: 6rem 5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+  
+  .section-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--amber);
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+  }
+  
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  
+  .section-title em {
+    font-style: italic;
+    color: var(--amber);
+  }
+  
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  
+  /* ── ABOUT ── */
+  #about {
+    border-top: 1px solid var(--border);
+  }
+  
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+  
+  .about-text strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  
+  /* Stat cards */
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  
+  .stat-card {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    background: var(--amber);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+  
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    color: var(--amber-light);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245, 240, 232, 0.6);
+  }
+
+  /* ── EXPERIENCE ── */
+#experience {
+    border-top: 1px solid var(--border);
+  }
+  
+  .experience-item {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .experience-item:first-of-type {
+    padding-top: 0;
+  }
+  
+  /* Left column */
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--amber);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+  
+  .exp-company {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  
+  .exp-location {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  
+  /* Right column */
+  .exp-badge {
+    display: inline-flex;
+    align-items: center;
+    background: var(--amber);
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+  
+  .exp-role {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1rem;
+  }
+  
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  
+  .exp-bullets li {
+    padding-left: 1.2rem;
+    position: relative;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--amber);
+    font-size: 0.8rem;
+  }
+
+  /* ── SKILLS ── */
+#skills {
+    border-top: 1px solid var(--border);
+  }
+  
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  
+  .skill-group {
+    padding: 2rem;
+    border: 1px solid var(--border);
+    background: var(--card);
+    backdrop-filter: blur(4px);
+    transition: border-color 0.3s;
+  }
+  
+  .skill-group:hover {
+    border-color: var(--amber);
+  }
+  
+  .skill-group-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.2rem;
+  }
+  
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.35rem 0.75rem;
+    background: var(--ink);
+    color: var(--cream);
+    letter-spacing: 0.05em;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  
+  .tag:hover {
+    background: var(--amber);
+  }
+
+  /* ── PROJECTS ── */
+#projects {
+    border-top: 1px solid var(--border);
+  }
+  
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  
+  .project-card {
+    padding: 2.5rem;
+    border: 1px solid var(--border);
+    background: var(--card);
+    backdrop-filter: blur(4px);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  
+  /* Amber sweep line on top edge */
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--amber), var(--rust));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(26, 20, 16, 0.12);
+  }
+  
+  .project-card:hover::before {
+    transform: scaleX(1);
+  }
+  
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--amber);
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+  }
+  
+  .project-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+  
+  .project-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  
+  .tech-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── CONTACT ── */
+#contact {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 6rem 5rem 8rem;
+    max-width: 100%;
+  }
+  
+  .contact-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.5rem;
+  }
+  
+  .contact-headline {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  
+  .contact-headline em {
+    font-style: italic;
+    color: var(--amber);
+  }
+  
+  .contact-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 3rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .contact-links {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.2rem;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  
+  .contact-link:hover {
+    color: var(--amber);
+    border-color: var(--amber);
+  }
+  
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
